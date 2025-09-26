@@ -3,8 +3,9 @@ package com.example.demo_redis;
 import lombok.extern.slf4j.Slf4j;
 import org.springframework.data.redis.core.RedisTemplate;
 import org.springframework.stereotype.Component;
+import org.springframework.stereotype.Service;
 
-@Component
+@Service
 @Slf4j
 public class RedisService {
     private final RedisTemplate<String, String> redisTemplate;
