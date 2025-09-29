@@ -7,9 +7,10 @@ import org.springframework.context.annotation.Configuration;
 import org.springframework.data.redis.connection.RedisStandaloneConfiguration;
 import org.springframework.data.redis.connection.lettuce.LettuceConnectionFactory;
 import org.springframework.data.redis.core.RedisTemplate;
-import org.springframework.data.redis.serializer.StringRedisSerializer;
+import org.springframework.data.redis.repository.configuration.EnableRedisRepositories;
 
 @Configuration
+@EnableRedisRepositories
 public class RedisConfiguration {
 
     @NonFinal
@@ -34,12 +35,21 @@ public class RedisConfiguration {
         return new LettuceConnectionFactory(config);
     }
 
+
     @Bean
-    public RedisTemplate<String, String> redisTemplate(LettuceConnectionFactory connectionFactory) {
-        RedisTemplate<String, String> template = new RedisTemplate<>();
+    public RedisTemplate<String, Object> redisTemplate(LettuceConnectionFactory connectionFactory) {
+
+        RedisTemplate<String, Object> template = new RedisTemplate<>();
         template.setConnectionFactory(connectionFactory);
-        template.setKeySerializer(new StringRedisSerializer()); // key là String
-        template.setValueSerializer(new StringRedisSerializer()); // value là String
         return template;
     }
+
+//    @Bean
+//    public RedisTemplate<String, String> redisTemplate(LettuceConnectionFactory connectionFactory) {
+//        RedisTemplate<String, String> template = new RedisTemplate<>();
+//        template.setConnectionFactory(connectionFactory);
+//        template.setKeySerializer(new StringRedisSerializer()); // key là String
+//        template.setValueSerializer(new StringRedisSerializer()); // value là String
+//        return template;
+//    }
 }

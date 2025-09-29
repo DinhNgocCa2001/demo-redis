@@ -4,5 +4,5 @@ spring:
 server:
   port: 8091
 redis:
-  host: 10.141.20.68
+  host: 127.0.0.1
   port: 6379
